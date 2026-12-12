@@ -120,6 +120,11 @@ public class RedwoodTreeGenerator extends BaseTreeGenerator
 
         int treeHeight = random.nextInt(60) + 80;
 
+        if (!this.isSapling && !RedwoodClearance.isClear(world, groundPosition, treeHeight))
+        {
+            return;
+        }
+
         this.world = world;
         this.basePos = groundPosition;
         this.rand = new Random(random.nextLong());
